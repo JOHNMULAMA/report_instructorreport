@@ -1,0 +1,36 @@
+<div class="instructorreport-container my-4">
+    <h2 class="text-center mb-4">{{#str}}pluginname, report_instructorreport{{/str}}</h2>
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>{{strings.instructorname}}</th>
+                    <th>{{strings.coursename}}</th>
+                    <th>{{strings.avggradingturnaround}}</th>
+                    <th>{{strings.avgforumresponsetime}}</th>
+                    <th>{{strings.lastcourseupdate}}</th>
+                    <th>{{strings.avgsatisfactionscore}}</th>
+                    <th>{{strings.benchmarkcomparison}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#reportdata}}
+                    <tr>
+                        <td>{{instructorname}}</td>
+                        <td>{{coursename}}</td>
+                        <td>{{avggradingturnaround}}</td>
+                        <td>{{avgforumresponsetime}}</td>
+                        <td>{{lastcourseupdate}}</td>
+                        <td>{{avgsatisfactionscore}}</td>
+                        <td>{{benchmarkcomparison}}</td>
+                    </tr>
+                {{/reportdata}}
+                {{^reportdata}}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">{{#str}}nodatatodisplay, report_instructorreport{{/str}}</td>
+                    </tr>
+                {{/reportdata}}
+            </tbody>
+        </table>
+    </div>
+</div>
